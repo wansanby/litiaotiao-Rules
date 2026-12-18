@@ -1,198 +1,524 @@
 {
-  key: 10401,
-  name: '清途开屏·广覆盖 ',
-  desc: '欢迎使用，短时启动窗口，高置信通用识别，酷安双页面快照补丁；每次切入最多执行一次',
-  enable: true,
-  actionCd: 250,
-  fastQuery: true,
-  matchTime: 4000,
-  resetMatch: 'app',
-  priorityTime: 4000,
-  order: -10,
-  forcedTime: 4000,
-  rules: [
+  "id": -1,
+  "version": 1,
+  "name": "清途开屏·广覆盖",
+  "globalGroups": [
     {
-      key: 0,
-      name: '开屏-广告文字按钮',
-      actionCd: 250,
-      actionCdKey: 0,
-      excludeMatches: [
-        '[text="微信"||text="QQ"||text="支付宝"][visibleToUser=true]',
-        '[text*="跳过吗"||text*="跳过片"||text*="跳过空白"][visibleToUser=true]',
-        '[text*="跳过登录"||text*="跳过注册"||text*="跳过绑定"||text*="跳过引导"||text*="跳过教程"||text*="跳过此步骤"][visibleToUser=true]',
-        '[text*="是否跳过"||text*="确认跳过"||text*="暂时跳过"][visibleToUser=true]',
-        '[text*="阅读并同意"||text^="下一步"||text^="完成"||text$="选好了"][text.length<10][visibleToUser=true]',
-        '[text*="搜索"||text="历史记录"||text$="在搜"][text.length>3&&text.length<7][visibleToUser=true]',
-        '[text$="设置"||text^="选择"][text.length<10][visibleToUser=true]',
-      ],
-      anyMatches: [
-        '[text*="关闭广告"][text.length<9][width<600&&height<300][visibleToUser=true]',
-        '[text="Close"][width<600&&height<300][visibleToUser=true]',
-        '[text^="跳过 "][text.length<9][text!*="视频"][text!*="登录"][text!*="注册"][text!*="绑定"][text!*="引导"][text!*="教程"][text!*="步骤"][width<600&&height<300][visibleToUser=true]',
-        '[text^="跳過 "][text.length<9][width<600&&height<300][visibleToUser=true]',
-        '[text^="Skip "][text.length<9][text!*="pping"][width<600&&height<300][visibleToUser=true]',
-        '[text^="skip "][text.length<9][text!*="pping"][width<600&&height<300][visibleToUser=true]',
-        '[text$=" 跳过"][text.length<9][text!*="视频"][text!*="登录"][text!*="引导"][text!*="教程"][width<600&&height<300][visibleToUser=true]',
-        '[text$=" 跳過"][text.length<9][width<600&&height<300][visibleToUser=true]',
-        '[vid*="ad"] >n [text="跳过"][width<600&&height<300][visibleToUser=true]',
-        '[vid*="splash"] >n [text="跳过"][width<600&&height<300][visibleToUser=true]',
-        '[vid*="ad"] >n [text="跳過"][width<600&&height<300][visibleToUser=true]',
-        '[vid*="splash"] >n [text="跳過"][width<600&&height<300][visibleToUser=true]',
-        '[vid*="ad"] >n [text="Skip"][width<600&&height<300][visibleToUser=true]',
-        '[vid*="splash"] >n [text="Skip"][width<600&&height<300][visibleToUser=true]',
-        '[vid*="ad"] >n @[clickable=true][width<600&&height<400][visibleToUser=true] > [text="跳过"][visibleToUser=true]',
-        '[vid*="splash"] >n @[clickable=true][width<600&&height<400][visibleToUser=true] > [text="跳过"][visibleToUser=true]',
-        '[vid*="ad"] >n @[clickable=true][width<600&&height<400][visibleToUser=true] > [text="Skip"][visibleToUser=true]',
-        '[vid*="splash"] >n @[clickable=true][width<600&&height<400][visibleToUser=true] > [text="Skip"][visibleToUser=true]',
-      ],
-    },
-    {
-      key: 1,
-      name: '开屏-无文字图标按钮',
-      actionCd: 250,
-      matchTime: 4000,
-      actionCdKey: 0,
-      excludeMatches: [
-        '[text="微信"||text="QQ"||text="支付宝"][visibleToUser=true]',
-        '[text*="跳过吗"||text*="跳过片"||text*="跳过空白"][visibleToUser=true]',
-        '[text*="跳过登录"||text*="跳过注册"||text*="跳过绑定"||text*="跳过引导"||text*="跳过教程"||text*="跳过此步骤"][visibleToUser=true]',
-        '[text*="是否跳过"||text*="确认跳过"||text*="暂时跳过"][visibleToUser=true]',
-        '[text="首页"||text="购物车"||text="同城"||text="我的"][visibleToUser=true]',
-      ],
-      anyMatches: [
-        '[vid*="skip"][vid!*="video"][childCount=0][width<500&&height<300][visibleToUser=true][!(text="帮助")&&!(text="取消")&&!(text*="退出")&&!(text*="广告设置")]',
-        '[vid$="splash_skip_btn"][width<500&&height<300][visibleToUser=true]',
-        '[desc*="关闭广告"][desc.length<9][width<500&&height<300][visibleToUser=true]',
-        '@[name$="View"][clickable=true][childCount<2][width<300&&height<200] - [text="互动广告"][visibleToUser=true]',
-        'TextView - @View[clickable=true][width<200] <(2,3) FrameLayout <2 FrameLayout < FrameLayout < [vid="ad_container"]',
-      ],
-    },
-    {
-      key: 2,
-      name: '开屏-互动广告关闭',
-      actionCd: 250,
-      matchTime: 4000,
-      actionCdKey: 0,
-      action: 'clickCenter',
-      anyMatches: [
-        '@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200&&height<200] +(1,2) TextView[index=parent.childCount.minus(1)][childCount=0] <n FrameLayout[childCount>2][text=null][desc=null] >(n+6) [text*="摇"||text*="扭"||text*="第三方应用"||text*="上滑"||text*="省钱好物"||text*="Shake"][visibleToUser=true]',
-      ],
-    },
-    {
-      key: 3,
-      name: '开屏-酷安 MainActivity',
-      actionCd: 250,
-      fastQuery: true,
-      matchTime: 10000,
-      resetMatch: 'app',
-      actionCdKey: 3,
-      snapshotUrls: [
-        'https://i.gkd.li/i/1794338850472',
-      ],
-      action: 'click',
-      matches: [
-        '[vid="main_splash_ad"] >n @View[clickable=true][visibleToUser=true][childCount=0]',
-      ],
-      excludeMatches: [],
-      apps: [
+      "key": 10401,
+      "name": "清途开屏·广覆盖",
+      "desc": "只跳开屏，不限制同应用内后续执行次数",
+      "enable": true,
+      "actionCd": 500,
+      "fastQuery": true,
+      "matchTime": 4000,
+      "resetMatch": "app",
+      "priorityTime": 4000,
+      "order": -10,
+      "forcedTime": 4000,
+      "rules": [
         {
-          id: 'com.coolapk.market',
-          activityIds: [
-            'com.coolapk.market.view.main.MainActivity',
+          "key": 0,
+          "name": "开屏-文字按钮",
+          "actionCd": 500,
+          "actionCdKey": 0,
+          "excludeMatches": [
+            "[text=\"微信\"||text=\"QQ\"||text=\"支付宝\"][visibleToUser=true]",
+            "[text*=\"跳过吗\"||text*=\"跳过片\"||text*=\"跳过空白\"][visibleToUser=true]",
+            "[text*=\"跳过登录\"||text*=\"跳过注册\"||text*=\"跳过绑定\"||text*=\"跳过引导\"||text*=\"跳过教程\"||text*=\"跳过此步骤\"][visibleToUser=true]",
+            "[text*=\"跳过此版本\"||text*=\"跳过本版本\"||text*=\"跳过该版本\"||text*=\"暂不更新\"||text*=\"暂不升级\"||text*=\"发现新版本\"||text*=\"立即更新\"||text*=\"立即升级\"||text*=\"新版特性\"][visibleToUser=true]",
+            "[text*=\"青少年模式\"||text*=\"青少年守护\"||text*=\"未成年人模式\"||text*=\"儿童模式\"||text*=\"开启通知\"||text*=\"权限申请\"][visibleToUser=true]",
+            "[text*=\"是否跳过\"||text*=\"确认跳过\"||text*=\"暂时跳过\"][visibleToUser=true]",
+            "[text*=\"阅读并同意\"||text*=\"隐私政策\"||text*=\"用户协议\"||text^=\"下一步\"||text^=\"完成\"||text$=\"选好了\"][text.length<14][visibleToUser=true]",
+            "[text*=\"搜索\"||text=\"历史记录\"||text$=\"在搜\"][text.length>3&&text.length<7][visibleToUser=true]",
+            "[text$=\"设置\"||text^=\"选择\"][text.length<10][visibleToUser=true]"
           ],
+          "anyMatches": [
+            "[text*=\"关闭广告\"][text.length<9][width<600&&height<300][visibleToUser=true]",
+            "[text=\"Close Ad\"||text=\"Skip Ad\"][width<600&&height<300][visibleToUser=true]",
+            "[text^=\"跳过 \"][text.length<9][text!*=\"视频\"&&text!*=\"版本\"][width<600&&height<300][visibleToUser=true]",
+            "[text^=\"跳過 \"][text.length<9][text!*=\"版本\"][width<600&&height<300][visibleToUser=true]",
+            "[text^=\"Skip \"][text.length<9][text!*=\"version\"&&text!*=\"Version\"][width<600&&height<300][visibleToUser=true]",
+            "[text^=\"skip \"][text.length<9][text!*=\"version\"&&text!*=\"Version\"][width<600&&height<300][visibleToUser=true]",
+            "[text$=\" 跳过\"][text.length<9][text!*=\"视频\"&&text!*=\"版本\"][width<600&&height<300][visibleToUser=true]",
+            "[text$=\" 跳過\"][text.length<9][text!*=\"版本\"][width<600&&height<300][visibleToUser=true]",
+            "[text=\"跳过\"][width<600&&height<300][top<700&&(right<400||left>500)][visibleToUser=true]",
+            "[text=\"跳過\"][width<600&&height<300][top<700&&(right<400||left>500)][visibleToUser=true]",
+            "[text=\"Skip\"][width<600&&height<300][top<700&&(right<400||left>500)][visibleToUser=true]",
+            "[text=\"skip\"][width<600&&height<300][top<700&&(right<400||left>500)][visibleToUser=true]",
+            "@[clickable=true][width<600&&height<400][top<750&&(right<450||left>450)][visibleToUser=true] > [text=\"跳过\"][visibleToUser=true]",
+            "@[clickable=true][width<600&&height<400][top<750&&(right<450||left>450)][visibleToUser=true] > [text=\"跳過\"][visibleToUser=true]",
+            "@[clickable=true][width<600&&height<400][top<750&&(right<450||left>450)][visibleToUser=true] > [text=\"Skip\"][visibleToUser=true]",
+            "@[clickable=true][width<600&&height<400][top<750&&(right<450||left>450)][visibleToUser=true] > [text=\"skip\"][visibleToUser=true]",
+            "[vid*=\"ad\"&&vid!*=\"load\"&&vid!*=\"head\"&&vid!*=\"read\"&&vid!*=\"thread\"&&vid!*=\"lead\"&&vid!*=\"pad\"] >n [text=\"跳过\"][width<600&&height<300][visibleToUser=true]",
+            "[vid*=\"splash\"] >n [text=\"跳过\"][width<600&&height<300][visibleToUser=true]",
+            "[id*=\"ad_\"||id*=\"_ad\"||id*=\"splash\"] >n [text=\"跳过\"][width<600&&height<300][visibleToUser=true]",
+            "[vid*=\"ad\"&&vid!*=\"load\"&&vid!*=\"head\"&&vid!*=\"read\"&&vid!*=\"thread\"&&vid!*=\"lead\"&&vid!*=\"pad\"] >n @[clickable=true][width<600&&height<400][visibleToUser=true] > [text=\"跳过\"][visibleToUser=true]",
+            "[vid*=\"splash\"] >n @[clickable=true][width<600&&height<400][visibleToUser=true] > [text=\"跳过\"][visibleToUser=true]"
+          ]
         },
-      ],
-    },
-    {
-      key: 4,
-      name: '开屏-酷安 SplashAdActivity',
-      actionCd: 250,
-      fastQuery: true,
-      matchTime: 10000,
-      resetMatch: 'app',
-      actionCdKey: 3,
-      snapshotUrls: [
-        'https://i.gkd.li/i/1794331187263',
-      ],
-      action: 'click',
-      matches: [
-        '[vid="ad_container"] >n @View[clickable=true][visibleToUser=true][childCount=0][left>900]',
-      ],
-      excludeMatches: [],
-      apps: [
         {
-          id: 'com.coolapk.market',
-          activityIds: [
-            'com.coolapk.market.view.splash.SplashAdActivity',
+          "key": 1,
+          "name": "开屏-无文字图标按钮",
+          "matchTime": 4000,
+          "actionCdKey": 0,
+          "excludeMatches": [
+            "[text=\"微信\"||text=\"QQ\"||text=\"支付宝\"][visibleToUser=true]",
+            "[text*=\"跳过吗\"||text*=\"跳过片\"||text*=\"跳过空白\"][visibleToUser=true]",
+            "[text*=\"跳过登录\"||text*=\"跳过注册\"||text*=\"跳过绑定\"||text*=\"跳过引导\"||text*=\"跳过教程\"||text*=\"跳过此步骤\"][visibleToUser=true]",
+            "[text*=\"跳过此版本\"||text*=\"跳过本版本\"||text*=\"跳过该版本\"||text*=\"暂不更新\"||text*=\"暂不升级\"||text*=\"发现新版本\"||text*=\"立即更新\"||text*=\"立即升级\"||text*=\"新版特性\"][visibleToUser=true]",
+            "[text*=\"青少年模式\"||text*=\"青少年守护\"||text*=\"未成年人模式\"||text*=\"儿童模式\"||text*=\"开启通知\"||text*=\"权限申请\"][visibleToUser=true]",
+            "[text*=\"是否跳过\"||text*=\"确认跳过\"||text*=\"暂时跳过\"][visibleToUser=true]",
+            "[text=\"首页\"||text=\"购物车\"||text=\"同城\"||text=\"我的\"][visibleToUser=true]"
           ],
+          "anyMatches": [
+            "[vid*=\"skip\"][vid!*=\"video\"][childCount=0][width<500&&height<300][visibleToUser=true][!(text=\"帮助\")&&!(text=\"取消\")&&!(text*=\"退出\")&&!(text*=\"广告设置\")&&!(text*=\"版本\")&&!(text*=\"更新\")&&!(text*=\"升级\")]",
+            "[id$=\"skip\"][childCount=0][width<500&&height<300][visibleToUser=true][!(text=\"帮助\")&&!(text=\"取消\")&&!(text*=\"退出\")&&!(text*=\"广告设置\")&&!(text*=\"版本\")&&!(text*=\"更新\")&&!(text*=\"升级\")]",
+            "[id$=\"splash_skip_btn\"][width<500&&height<300][visibleToUser=true]",
+            "[desc=\"跳过\"][width<500&&height<300][top<700&&(right<400||left>500)][visibleToUser=true]",
+            "[desc=\"跳過\"][width<500&&height<300][top<700&&(right<400||left>500)][visibleToUser=true]",
+            "[desc*=\"关闭广告\"][desc.length<9][width<500&&height<300][visibleToUser=true]",
+            "[desc=\"Skip\"][width<500&&height<300][top<700&&(right<400||left>500)][visibleToUser=true]",
+            "[desc=\"skip\"][width<500&&height<300][top<700&&(right<400||left>500)][visibleToUser=true]",
+            "@[name$=\"View\"][clickable=true][childCount<2][width<300&&height<200] - [text=\"互动广告\"][visibleToUser=true]",
+            "TextView - @View[clickable=true][width<200] <(2,3) FrameLayout <2 FrameLayout < FrameLayout < [vid=\"ad_container\"]"
+          ]
         },
+        {
+          "key": 2,
+          "name": "开屏-摇一摇/扭一扭/上滑",
+          "matchTime": 4000,
+          "actionCdKey": 0,
+          "action": "clickCenter",
+          "excludeMatches": [
+            "[text*=\"发现新版本\"||text*=\"立即更新\"||text*=\"立即升级\"||text*=\"暂不更新\"||text*=\"跳过此版本\"||text*=\"隐私政策\"||text*=\"用户协议\"][visibleToUser=true]"
+          ],
+          "anyMatches": [
+            "@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200&&height<200] +(1,2) TextView[index=parent.childCount.minus(1)][childCount=0] <n FrameLayout[childCount>2][text=null][desc=null] >(n+6) [text*=\"摇\"||text*=\"扭\"||text*=\"跳转至第三方\"||text*=\"打开第三方\"||text*=\"下载或打开第三方\"||text*=\"上滑查看\"||text*=\"省钱好物\"||text*=\"Shake\"][visibleToUser=true]"
+          ]
+        },
+        {
+          "key": 3,
+          "name": "开屏-酷安补充",
+          "actionCd": 500,
+          "matchTime": 4000,
+          "actionCdKey": 0,
+          "anyMatches": [
+            "[vid=\"main_splash_ad\"] >n @View[clickable=true][visibleToUser=true][childCount=0]",
+            "[vid=\"ad_container\"] >n @View[clickable=true][visibleToUser=true][childCount=0][left>=parent.right.minus(parent.width.div(3))]"
+          ],
+          "apps": [
+            {
+              "id": "com.coolapk.market",
+              "activityIds": [
+                "com.coolapk.market.view.main.MainActivity",
+                "com.coolapk.market.view.splash.SplashAdActivity"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 4,
+          "matches": "@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200 && height<200] +(1,2) TextView[index=parent.childCount.minus(1)][childCount=0] <n FrameLayout[childCount>2][text=null][desc=null] >(n+6) [text*=\"第三方应用\" || text*=\"扭动手机\" || text*=\"点击或上滑\" || text*=\"省钱好物\" || text*=\"扭一扭\"][visibleToUser=true]",
+          "snapshotUrls": "https://i.gkd.li/i/15981630",
+          "apps": [
+            {
+              "id": "com.douban.frodo"
+            }
+          ]
+        },
+        {
+          "key": 5,
+          "matches": "@[clickable=true] >2 [text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
+          "snapshotUrls": "https://i.gkd.li/i/26608409",
+          "apps": [
+            {
+              "id": "com.douban.frodo"
+            }
+          ]
+        },
+        {
+          "key": 6,
+          "excludeMatches": "[text=\"去绑定邮箱\" || text=\"历史\"][visibleToUser=true]",
+          "matches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
+          "snapshotUrls": "https://i.gkd.li/i/17687115",
+          "excludeSnapshotUrls": [
+            "https://i.gkd.li/i/23283375",
+            "https://i.gkd.li/i/29175754"
+          ],
+          "apps": [
+            {
+              "id": "com.douban.frodo"
+            }
+          ]
+        },
+        {
+          "key": 7,
+          "matches": "@View[width<170 && height<170] <3 FrameLayout <2 FrameLayout < [vid=\"sdk_view\"]",
+          "snapshotUrls": [
+            "https://i.gkd.li/i/29440951",
+            "https://i.gkd.li/i/34211578"
+          ],
+          "apps": [
+            {
+              "id": "com.douban.frodo"
+            }
+          ]
+        },
+        {
+          "key": 8,
+          "actionCdKey": 3,
+          "matches": "@View[width<170 && height<170] <3 FrameLayout[childCount=3] < [vid=\"sdk_view\"]",
+          "snapshotUrls": [
+            "https://i.gkd.li/i/34494192",
+            "https://i.gkd.li/i/34514159"
+          ],
+          "apps": [
+            {
+              "id": "com.douban.frodo"
+            }
+          ]
+        },
+        {
+          "key": 9,
+          "name": "点击坐标①",
+          "actionCdKey": 3,
+          "position": {
+            "left": "width * 0.875",
+            "top": "width * 0.10"
+          },
+          "matches": "[vid=\"ad_view\" || vid=\"sdk_view\"][visibleToUser=true][width>=720][childCount!=0]",
+          "snapshotUrls": "https://i.gkd.li/i/23283060",
+          "excludeSnapshotUrls": "https://i.gkd.li/i/29440952",
+          "apps": [
+            {
+              "id": "com.douban.frodo"
+            }
+          ]
+        },
+        {
+          "key": 10,
+          "preKeys": [
+            9
+          ],
+          "name": "点击坐标②",
+          "position": {
+            "left": "width * 0.875",
+            "top": "width * 0.135"
+          },
+          "matches": "[vid=\"ad_view\" || vid=\"sdk_view\"][visibleToUser=true][width>=720][childCount!=0]",
+          "snapshotUrls": [
+            "https://i.gkd.li/i/13575257",
+            "https://i.gkd.li/i/18423724",
+            "https://i.gkd.li/i/23982586",
+            "https://i.gkd.li/i/23382528"
+          ],
+          "apps": [
+            {
+              "id": "com.douban.frodo"
+            }
+          ]
+        },
+        {
+          "key": 11,
+          "preKeys": [
+            10
+          ],
+          "name": "点击坐标③",
+          "position": {
+            "left": "width * 0.875",
+            "top": "width * 0.17"
+          },
+          "matches": "[vid=\"ad_view\" || vid=\"sdk_view\"][visibleToUser=true][width>=720][childCount!=0]",
+          "snapshotUrls": [
+            "https://i.gkd.li/i/13601755",
+            "https://i.gkd.li/i/23324118",
+            "https://i.gkd.li/i/23324139",
+            "https://i.gkd.li/i/23652259",
+            "https://i.gkd.li/i/24191638",
+            "https://i.gkd.li/i/24362806",
+            "https://i.gkd.li/i/35417943"
+          ],
+          "apps": [
+            {
+              "id": "com.douban.frodo"
+            }
+          ]
+        },
+        {
+          "key": 12,
+          "preKeys": [
+            11
+          ],
+          "name": "点击坐标④",
+          "position": {
+            "left": "width * 0.875",
+            "top": "width * 0.20"
+          },
+          "matches": "[vid=\"ad_view\" || vid=\"sdk_view\"][visibleToUser=true][width>=720][childCount!=0]",
+          "snapshotUrls": "https://i.gkd.li/i/16054268",
+          "apps": [
+            {
+              "id": "com.douban.frodo"
+            }
+          ]
+        },
+        {
+          "key": 13,
+          "matches": "@View[width<130 && height<130] <3 FrameLayout <2 FrameLayout < [vid=\"sdk_view\"]",
+          "snapshotUrls": "https://i.gkd.li/i/29440951",
+          "apps": [
+            {
+              "id": "com.douban.frodo"
+            }
+          ]
+        },
+        {
+          "key": 14,
+          "name": "点击坐标①",
+          "position": {
+            "left": "width * 0.875",
+            "top": "width * 0.10"
+          },
+          "matches": "[vid=\"ad_view\" || vid=\"sdk_view\"][visibleToUser=true][width>=720][childCount!=0]",
+          "snapshotUrls": "https://i.gkd.li/i/23283060",
+          "excludeSnapshotUrls": "https://i.gkd.li/i/29440952",
+          "apps": [
+            {
+              "id": "com.douban.frodo"
+            }
+          ]
+        },
+        {
+          "key": 15,
+          "excludeMatches": "[text=\"去绑定邮箱\" || text=\"历史\" || text=\"去设置密码\"][visibleToUser=true]",
+          "matches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
+          "snapshotUrls": "https://i.gkd.li/i/17687115",
+          "excludeSnapshotUrls": [
+            "https://i.gkd.li/i/23283375",
+            "https://i.gkd.li/i/29175754",
+            "https://i.gkd.li/i/35914412"
+          ],
+          "apps": [
+            {
+              "id": "com.douban.frodo"
+            }
+          ]
+        },
+        {
+          "key": 16,
+          "matches": "FrameLayout > FrameLayout[childCount>2] > @View[clickable=true][visibleToUser=true] + TextView[text=null] <<n [id=\"android:id/content\"]",
+          "snapshotUrls": "https://i.gkd.li/i/15981630",
+          "apps": [
+            {
+              "id": "com.douban.frodo"
+            }
+          ]
+        },
+        {
+          "key": 17,
+          "position": {
+            "left": "width * 0.8833",
+            "top": "width * 0.1388"
+          },
+          "excludeMatches": "[id=\"com.douban.frodo:id/_ad_image_\"][width=1200]",
+          "matches": "[id=\"com.douban.frodo:id/_ad_image_\"]",
+          "snapshotUrls": [
+            "https://i.gkd.li/i/13575257",
+            "https://i.gkd.li/i/13575547"
+          ],
+          "apps": [
+            {
+              "id": "com.douban.frodo"
+            }
+          ]
+        },
+        {
+          "key": 18,
+          "position": {
+            "left": "width * 0.8666",
+            "top": "width * 0.1625"
+          },
+          "matches": "[id=\"com.douban.frodo:id/_ad_image_\"][width=1200]",
+          "snapshotUrls": [
+            "https://i.gkd.li/i/13601755",
+            "https://i.gkd.li/i/16054268"
+          ],
+          "apps": [
+            {
+              "id": "com.douban.frodo"
+            }
+          ]
+        },
+        {
+          "key": 19,
+          "fastQuery": true,
+          "anyMatches": [
+            "@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200&&height<200] +(1,2) TextView[index=parent.childCount.minus(1)][childCount=0] <n FrameLayout[childCount>2][text=null][desc=null] >(n+6) [text*=\"第三方应用\" || text*=\"扭动手机\" || text*=\"点击或上滑\" || text*=\"省钱好物\" || text*=\"扭一扭\"][visibleToUser=true]",
+            "FrameLayout > FrameLayout[childCount>2][text=null][desc=null] > @View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200&&height<200] +(1,2) TextView[index=parent.childCount.minus(1)][childCount=0][visibleToUser=true]"
+          ],
+          "snapshotUrls": "https://i.gkd.li/i/15981630",
+          "apps": [
+            {
+              "id": "com.douban.frodo"
+            }
+          ]
+        },
+        {
+          "key": 20,
+          "fastQuery": true,
+          "position": {
+            "left": "width * 0.875",
+            "top": "width * 0.17"
+          },
+          "matches": "[vid=\"ad_view\"][visibleToUser=true][width>=1200 && width!=1440 && width!=1224]",
+          "snapshotUrls": [
+            "https://i.gkd.li/i/13601755",
+            "https://i.gkd.li/i/16054268",
+            "https://i.gkd.li/i/23324118",
+            "https://i.gkd.li/i/23324139",
+            "https://i.gkd.li/i/23652259"
+          ],
+          "excludeSnapshotUrls": [
+            "https://i.gkd.li/i/23283060",
+            "https://i.gkd.li/i/23382528",
+            "https://i.gkd.li/i/23982586"
+          ],
+          "apps": [
+            {
+              "id": "com.douban.frodo"
+            }
+          ]
+        },
+        {
+          "key": 21,
+          "fastQuery": true,
+          "position": {
+            "left": "width * 0.875",
+            "top": "width * 0.137"
+          },
+          "matches": "[vid=\"ad_view\"][visibleToUser=true][width<1200 || width=1224]",
+          "snapshotUrls": [
+            "https://i.gkd.li/i/13575257",
+            "https://i.gkd.li/i/13575547",
+            "https://i.gkd.li/i/18423724",
+            "https://i.gkd.li/i/23982586"
+          ],
+          "apps": [
+            {
+              "id": "com.douban.frodo"
+            }
+          ]
+        },
+        {
+          "key": 22,
+          "fastQuery": true,
+          "excludeMatches": "[text=\"去绑定邮箱\"][visibleToUser=true]",
+          "matches": "[text*=\"跳过\"][text.length<10][width<400 && height<200][visibleToUser=true]",
+          "snapshotUrls": "https://i.gkd.li/i/17687115",
+          "excludeSnapshotUrls": "https://i.gkd.li/i/23283375",
+          "apps": [
+            {
+              "id": "com.douban.frodo"
+            }
+          ]
+        },
+        {
+          "key": 23,
+          "fastQuery": true,
+          "position": {
+            "left": "width * 0.868",
+            "top": "width * 0.09"
+          },
+          "matches": "[vid=\"ad_view\"][visibleToUser=true][width=1216]",
+          "snapshotUrls": "https://i.gkd.li/i/23283060",
+          "apps": [
+            {
+              "id": "com.douban.frodo"
+            }
+          ]
+        },
+        {
+          "key": 24,
+          "fastQuery": true,
+          "position": {
+            "left": "width * 0.875",
+            "top": "width * 0.125"
+          },
+          "matches": "[vid=\"ad_view\"][visibleToUser=true][width=1440]",
+          "snapshotUrls": "https://i.gkd.li/i/23382528",
+          "apps": [
+            {
+              "id": "com.douban.frodo"
+            }
+          ]
+        }
       ],
-    },
-  ],
-  apps: [
-    {
-      id: 'com.tencent.mm',
-      enable: false,
-    },
-    {
-      id: 'com.tencent.mobileqq',
-      enable: false,
-    },
-    {
-      id: 'com.eg.android.AlipayGphone',
-      enable: false,
-    },
-    {
-      id: 'com.tencent.wetype',
-      enable: false,
-    },
-    {
-      id: 'com.microsoft.emmx',
-      enable: false,
-    },
-    {
-      id: 'com.UCMobile',
-      enable: false,
-    },
-    {
-      id: 'mark.via',
-      enable: false,
-    },
-    {
-      id: 'org.telegram.group',
-      enable: false,
-    },
-    {
-      id: 'com.chaoxing.mobile',
-      enable: false,
-    },
-    {
-      id: 'com.android.settings',
-      enable: false,
-    },
-    {
-      id: 'com.android.contacts',
-      enable: false,
-    },
-    {
-      id: 'com.mipay.wallet',
-      enable: false,
-    },
-    {
-      id: 'com.miui.systemAdSolution',
-      enable: true,
-    },
-    {
-      id: 'com.xiaomi.market',
-      enable: true,
-    },
-    {
-      id: 'com.miui.themestore',
-      enable: true,
-    },
-    {
-      id: 'com.miui.video',
-      enable: true,
-    },
-  ],
+      "apps": [
+        {
+          "id": "com.tencent.mm",
+          "enable": false
+        },
+        {
+          "id": "com.tencent.mobileqq",
+          "enable": false
+        },
+        {
+          "id": "com.eg.android.AlipayGphone",
+          "enable": false
+        },
+        {
+          "id": "com.tencent.wetype",
+          "enable": false
+        },
+        {
+          "id": "com.microsoft.emmx",
+          "enable": false
+        },
+        {
+          "id": "com.UCMobile",
+          "enable": false
+        },
+        {
+          "id": "mark.via",
+          "enable": false
+        },
+        {
+          "id": "org.telegram.group",
+          "enable": false
+        },
+        {
+          "id": "com.chaoxing.mobile",
+          "enable": false
+        },
+        {
+          "id": "com.android.settings",
+          "enable": false
+        },
+        {
+          "id": "com.android.contacts",
+          "enable": false
+        },
+        {
+          "id": "com.mipay.wallet",
+          "enable": false
+        },
+        {
+          "id": "com.miui.systemAdSolution",
+          "enable": true
+        },
+        {
+          "id": "com.xiaomi.market",
+          "enable": true
+        },
+        {
+          "id": "com.miui.themestore",
+          "enable": true
+        },
+        {
+          "id": "com.miui.video",
+          "enable": true
+        }
+      ]
+    }
+  ]
 }
